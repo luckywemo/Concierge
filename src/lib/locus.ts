@@ -2,8 +2,8 @@ import axios from 'axios';
 
 const getBaseUrl = (apiKey: string) => {
     return apiKey.startsWith('claw_dev_')
-        ? 'https://beta-api.paywithlocus.com/api'
-        : 'https://api.paywithlocus.com/api';
+        ? 'https://beta-api.paywithlocus.com/api/v1'
+        : 'https://api.paywithlocus.com/api/v1';
 };
 
 export const getLocusClient = (apiKey: string) => {
@@ -17,14 +17,15 @@ export const getLocusClient = (apiKey: string) => {
 };
 
 // Checkout
-export const createCheckoutSession = async (apiKey: string, amount: number, memo: string) => {
+export const createCheckoutSession = async (apiKey: string, amount: number, memo: string, origin?: string) => {
     const client = getLocusClient(apiKey);
+    const redirectOrigin = origin || 'http://localhost:3000';
     const response = await client.post('/checkout/sessions', {
         amount,
         currency: 'USDC',
         memo,
-        success_url: `${window.location.origin}/success`,
-        cancel_url: `${window.location.origin}/cancel`,
+        success_url: `${redirectOrigin}/success`,
+        cancel_url: `${redirectOrigin}/cancel`,
     });
     return response.data;
 };

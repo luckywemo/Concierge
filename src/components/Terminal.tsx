@@ -7,8 +7,10 @@ interface TerminalProps {
 
 const Terminal: React.FC<TerminalProps> = ({ logs }) => {
     const scrollRef = useRef<HTMLDivElement>(null);
+    const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
+        setMounted(true);
         if (scrollRef.current) {
             scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
         }
@@ -22,7 +24,9 @@ const Terminal: React.FC<TerminalProps> = ({ logs }) => {
             </div>
             {logs.map((log, index) => (
                 <div key={index} className="mb-1 flex gap-3 animate-in fade-in slide-in-from-left-2 duration-300">
-                    <span className="text-white/20">[{new Date().toLocaleTimeString([], { hour12: false })}]</span>
+                    <span className="text-white/20">
+                        [{mounted ? new Date().toLocaleTimeString([], { hour12: false }) : '--:--:--'}]
+                    </span>
                     <span className={log.includes('ERROR') ? 'text-rose-400' : log.includes('SUCCESS') ? 'text-emerald-400' : 'text-white/80'}>
                         {log}
                     </span>

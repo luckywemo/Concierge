@@ -12,6 +12,7 @@ export interface LocusCard {
 export interface ConciergeTask {
     id: string;
     url: string;
+    item: string;
     description: string;
     maxPrice: number;
     status: 'funding' | 'provisioning' | 'executing' | 'completed' | 'failed';
