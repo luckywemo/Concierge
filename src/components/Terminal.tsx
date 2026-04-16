@@ -1,5 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Terminal as TerminalIcon, Shield, CreditCard, ShoppingCart, Loader2, Play, CheckCircle, AlertTriangle, Send } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Terminal as TerminalIcon } from 'lucide-react';
+import Card from './ui/Card';
+import Badge from './ui/Badge';
 
 interface TerminalProps {
     logs: string[];
@@ -17,23 +19,45 @@ const Terminal: React.FC<TerminalProps> = ({ logs }) => {
     }, [logs]);
 
     return (
-        <div className="bg-black/80 rounded-xl border border-white/10 p-4 font-mono text-sm h-[400px] overflow-y-auto" ref={scrollRef}>
-            <div className="flex items-center gap-2 mb-4 text-emerald-500/80 border-bottom border-white/5 pb-2">
-                <TerminalIcon size={14} />
-                <span className="text-[10px] uppercase tracking-widest font-bold">Agent Runtime Logs</span>
-            </div>
-            {logs.map((log, index) => (
-                <div key={index} className="mb-1 flex gap-3 animate-in fade-in slide-in-from-left-2 duration-300">
-                    <span className="text-white/20">
-                        [{mounted ? new Date().toLocaleTimeString([], { hour12: false }) : '--:--:--'}]
-                    </span>
-                    <span className={log.includes('ERROR') ? 'text-rose-400' : log.includes('SUCCESS') ? 'text-emerald-400' : 'text-white/80'}>
-                        {log}
-                    </span>
+        <Card variant="glass-darker" padding="none" className="font-mono text-sm h-[400px] flex flex-col overflow-hidden border-white/5 shadow-2xl">
+            {/* Header */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-white/5 bg-white/[0.02]">
+                <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-[10px] uppercase tracking-[0.2em] font-black text-emerald-500/80">Agent Runtime Logs</span>
                 </div>
-            ))}
-            <div className="w-2 h-4 bg-emerald-500/50 animate-pulse inline-block ml-1"></div>
-        </div>
+                <Badge variant="outline" size="sm" className="opacity-50">v1.2.0-secure</Badge>
+            </div>
+
+            {/* Logs Area */}
+            <div className="flex-1 overflow-y-auto p-6 space-y-2 scrollbar-thin" ref={scrollRef}>
+                {logs.map((log, index) => {
+                    const isError = log.includes('ERROR');
+                    const isSuccess = log.includes('SUCCESS');
+                    const isAction = log.includes('INITIALIZING') || log.includes('REDIRECTING');
+
+                    return (
+                        <div key={index} className="flex gap-4 animate-in fade-in slide-in-from-left-2 duration-500">
+                            <span className="text-white/20 shrink-0 text-[10px] mt-0.5">
+                                {mounted ? new Date().toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '--:--:--'}
+                            </span>
+                            <span className={`
+                                leading-relaxed
+                                ${isError ? 'text-rose-400 font-bold' : ''} 
+                                ${isSuccess ? 'text-emerald-400 font-bold' : ''} 
+                                ${isAction ? 'text-indigo-400' : 'text-white/70'}
+                            `}>
+                                {log}
+                            </span>
+                        </div>
+                    );
+                })}
+                <div className="flex items-center gap-2 mt-2">
+                    <div className="w-2 h-4 bg-emerald-500/50 animate-pulse" />
+                    <span className="text-white/20 text-[10px] animate-pulse">Awaiting instructions...</span>
+                </div>
+            </div>
+        </Card>
     );
 };
 

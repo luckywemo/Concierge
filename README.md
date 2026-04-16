@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🤖 Concierge Pilot | Frontend Interface
 
-## Getting Started
+This is the primary frontend application for the **Global AI Concierge**. It's built with **Next.js 16 (App Router)** and **Tailwind CSS 4**, featuring a high-performance "Cyber-Premium" design system.
 
-First, run the development server:
+## 🚀 Technical Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Styling**: Tailwind CSS 4 with custom glassmorphism utilities
+- **Icons**: Lucide React
+- **Animations**: Tailwind `animate-in` + custom keyframes
+- **State Management**: React 19 Hooks (useState, useEffect)
+
+## ✨ Core Components
+
+### 1. Mission Control (Dashboard)
+The central hub for deploying procurement agents. It includes:
+- **Order Form**: Standardized input for merchant URLs and item details.
+- **Safety Dashboard**: Real-time controls to freeze or resume agent operations.
+- **Capital Overview**: Live tracking of managed capital on Base Mainnet.
+
+### 2. Cognitive Audit (Terminal & Mental Model)
+Transparency is key for autonomous agents.
+- **Terminal**: Real-time log of execution steps (DOM scanning, navigation, card injection).
+- **Mental Model**: A visualization of the agent's internal reasoning and probabilistic logic.
+
+### 3. Card Vault (Manager)
+Dynamic virtual card management interface.
+- **Virtual Card Visuals**: Premium credit card mockups with real-time status (Active, Used, Expired).
+- **Transaction Logs**: Detailed history of all purchases and funding events.
+
+### 4. Operator Protocol (Auth & Profile)
+- **Authentication**: High-fidelity sign-in and sign-up flows.
+- **Profile**: Advanced settings for operator identity and node security.
+
+## 🛠️ Development
+
+To run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To build for production:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔒 Security & Safety
 
-## Learn More
+The application implements several safety layers:
+- **Server-Side Guard**: Safety toggles communicate with a backend API (`/api/safety`) to enforce execution limits.
+- **Non-Custodial Architecture**: Leverages Locus Protocol and Laso Finance (x402) so that private keys and capital are never exposed to the agent directly.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*Part of the Locus Synthesis Hackathon entry.*

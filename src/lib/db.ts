@@ -52,3 +52,17 @@ export async function updateMissionStatus(id: string, status: ConciergeTask['sta
         await saveMission(mission);
     }
 }
+
+export async function getSafety() {
+    try {
+        const data = await fs.readFile(path.join(process.cwd(), 'data', 'safety.json'), 'utf-8');
+        return JSON.parse(data);
+    } catch {
+        return { armed: true, dailyLimit: 500, spentToday: 0 };
+    }
+}
+
+export async function saveSafety(safety: any) {
+    await fs.mkdir(path.join(process.cwd(), 'data'), { recursive: true });
+    await fs.writeFile(path.join(process.cwd(), 'data', 'safety.json'), JSON.stringify(safety, null, 2));
+}

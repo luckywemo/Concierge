@@ -1,11 +1,16 @@
 import { NextResponse } from 'next/server';
-import { saveMission } from '@/lib/db';
+import { saveMission, getSafety } from '@/lib/db';
 import { createCheckoutSession } from '@/lib/locus';
 import { ConciergeTask } from '@/types/locus';
 
 export async function POST(req: Request) {
     const { url, item, maxPrice } = await req.json();
     const apiKey = process.env.VITE_LOCUS_API_KEY!;
+
+    const safety = await getSafety();
+    if (!safety.armed) {
+        return NextResponse.json({ error: 'MISSION BLOCKED: Agents are currently FROZEN by safety governance.' }, { status: 403 });
+    }
 
     if (!apiKey) {
         return NextResponse.json({ error: 'API key not configured' }, { status: 500 });
@@ -20,7 +25,12 @@ export async function POST(req: Request) {
         description: item,
         maxPrice,
         status: 'funding',
-        steps: [`INITIALIZING MISSION: BUY ${item.toUpperCase()}`]
+        steps: [`INITIALIZING MISSION: BUY ${item.toUpperCase()}`],
+        thoughts: [
+            'Analyzing acquisition request...',
+            `Vetting merchant URL: ${url}`,
+            'Confirming budget availability...'
+        ]
     };
 
     try {

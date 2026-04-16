@@ -17,6 +17,7 @@ export interface ConciergeTask {
     maxPrice: number;
     status: 'funding' | 'provisioning' | 'executing' | 'completed' | 'failed';
     steps: string[];
+    thoughts?: string[];
     cardId?: string;
     receiptUrl?: string;
 }

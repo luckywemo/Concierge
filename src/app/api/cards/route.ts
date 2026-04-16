@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getCards, saveCard } from '@/lib/db';
+import { getCards, saveCard, getSafety } from '@/lib/db';
 import { orderLasoCard } from '@/lib/locus';
 
 export async function GET() {
@@ -10,6 +10,11 @@ export async function GET() {
 export async function POST(req: Request) {
     const { amount, label } = await req.json();
     const apiKey = process.env.VITE_LOCUS_API_KEY!;
+
+    const safety = await getSafety();
+    if (!safety.armed) {
+        return NextResponse.json({ error: 'PROVISIONING BLOCKED: Agents are currently FROZEN by safety governance.' }, { status: 403 });
+    }
 
     if (!apiKey) {
         return NextResponse.json({ error: 'API key not configured' }, { status: 500 });
